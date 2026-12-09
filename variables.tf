@@ -15,6 +15,11 @@ Optional:
                 - transport_protocol (optional)
         - use_in_virtual_machine_creation (optional)
         - use_public_ip_address (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -32,6 +37,12 @@ EOT
       }))
       use_in_virtual_machine_creation = optional(string)
       use_public_ip_address           = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
