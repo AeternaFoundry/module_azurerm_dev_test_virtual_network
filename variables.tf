@@ -99,7 +99,7 @@ EOT
         v.subnet == null || (v.subnet.use_in_virtual_machine_creation == null || (contains(["Allow", "Default", "Deny"], v.subnet.use_in_virtual_machine_creation)))
       )
     ])
-    error_message = "must be one of: Allow, Default, Deny"
+    error_message = "must be one of: \"Allow\", \"Default\", \"Deny\""
   }
   validation {
     condition = alltrue([
@@ -107,7 +107,7 @@ EOT
         v.subnet == null || (v.subnet.use_public_ip_address == null || (contains(["Allow", "Default", "Deny"], v.subnet.use_public_ip_address)))
       )
     ])
-    error_message = "must be one of: Allow, Default, Deny"
+    error_message = "must be one of: \"Allow\", \"Default\", \"Deny\""
   }
   validation {
     condition = alltrue([
@@ -115,7 +115,7 @@ EOT
         v.subnet == null || (v.subnet.shared_public_ip_address == null || (v.subnet.shared_public_ip_address.allowed_ports == null || alltrue([for item in v.subnet.shared_public_ip_address.allowed_ports : (item.transport_protocol == null || (contains(["Tcp", "Udp"], item.transport_protocol)))])))
       )
     ])
-    error_message = "must be one of: Tcp, Udp"
+    error_message = "must be one of: \"Tcp\", \"Udp\""
   }
   validation {
     condition = alltrue([
